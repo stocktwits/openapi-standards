@@ -56,7 +56,7 @@ The Echo server interface creates the interface between the system and the stand
 When required simply respond with the known type as you would with any other struct.
 
 ### Echo Swagger Spec
-With Echo the swagger spec handles input checking, to implement check the server interface implementation.  You simply load it and then attach it using a middleware.
+With Echo the swagger spec handles input checking, to implement check the server interface implementation.  You simply load it and then attach it using a middleware.  Use `standardechoroutes.CombineOpenAPISpecs` to combine two swagger definitions together.
 
 ```
     standardSwagger, err := api.GetSwagger()
