@@ -22,7 +22,7 @@ The Echo standard server has a few components.  There is the following
 - Response Types
 - Swagger Spec
 
-### Middleware
+### Echo Middleware
 For the `Middleware` you simply add it as you would any echo powered middleware.
 ```
 	e := echo.New()
@@ -34,7 +34,7 @@ For the `Middleware` you simply add it as you would any echo powered middleware.
 The Echo server interface creates the interface between the system and the standard, and often required, routes.  You simply need to have your server struct implment the different handlers, or simply call the prewritten handlers.  Once this is implemented you simply write the following.
 
 ```
-    // Our implmenetation of standardechoroutes.ServerInterface
+    // Our implementation of standardechoroutes.ServerInterface
     server := newAPIServer()
     standardSwagger, err := api.GetSwagger()
     if err != nil {
@@ -56,7 +56,7 @@ The Echo server interface creates the interface between the system and the stand
 When required simply respond with the known type as you would with any other struct.
 
 ### Echo Swagger Spec
-With Echo the swagger spec handles input checking, to impliment check the server interface implmenetation.  You simply load it and then attach it using a middleware.
+With Echo the swagger spec handles input checking, to implement check the server interface implementation.  You simply load it and then attach it using a middleware.
 
 ```
     standardSwagger, err := api.GetSwagger()
