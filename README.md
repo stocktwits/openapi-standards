@@ -16,7 +16,7 @@ The Echo standard server has a few components.  There is the following
 - Response Types
 - Swagger Spec
 
-#### Middleware
+### Middleware
 For the `Middleware` you simply add it as you would any echo powered middleware.
 ```
 	e := echo.New()
@@ -24,7 +24,7 @@ For the `Middleware` you simply add it as you would any echo powered middleware.
 	e.Use(standardechomiddleware.Logger())
 ```
 
-#### Echo Server Interface
+### Echo Server Interface
 The Echo server interface creates the interface between the system and the standard, and often required, routes.  You simply need to have your server struct implment the different handlers, or simply call the prewritten handlers.  Once this is implemented you simply write the following.
 
 ```
@@ -46,7 +46,7 @@ The Echo server interface creates the interface between the system and the stand
 	standardechoroutes.RegisterHandlers(e, server)
 ```
 
-#### Echo Response Types
+### Echo Response Types
 When required simply respond with the known type as you would with any other struct.
 
 ### Echo Swagger Spec
