@@ -1,0 +1,6 @@
+output:
+  types/echo-types.gen.go
+generate:
+  - types
+  - skip-prune
+package: standardechotypes

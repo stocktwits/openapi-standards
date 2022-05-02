@@ -1,0 +1,6 @@
+output:
+  routes/echo-routes.gen.go
+generate:
+  - server
+  - skip-prune
+package: standardechoroutes
