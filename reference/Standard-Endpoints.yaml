@@ -7,11 +7,59 @@ servers:
 paths:
   /healthz:
     get:
-      summary: Your GET endpoint
+      summary: Generic Health Check
       tags: []
       responses:
         '200':
           description: OK
       operationId: get-healthz
+      description: Returns 200 if the service is running
+  /healthz/live:
+    get:
+      summary: Health check with uptime
+      tags: []
+      responses:
+        '200':
+          $ref: '#/components/responses/uptime'
+      operationId: get-healthz-live
+      description: Returns 200 if the service is running and ready to receive requests.  Additionally the response will have uptime information.
 components:
   schemas: {}
+  responses:
+    uptime:
+      description: An object that contains how long a service has been up
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              uptime:
+                type: string
+                format: duration
+                description: uptime in seconds
+              started:
+                type: string
+                format: date-time
+                description: date time of when service started
+              version:
+                type: string
+                description: build version of the service
+          examples:
+            example-1:
+              value:
+                uptime: string
+                started: '2019-08-24T14:15:22Z'
+    error:
+      description: Standard error response
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              message:
+                type: string
+              meta:
+                type: object
+                description: 'An dictionary like object for additional data for the error, if needed'
+            required:
+              - message
