@@ -20,9 +20,6 @@ type Uptime struct {
 	// date time of when service started
 	Started *time.Time `json:"started,omitempty"`
 
-	// uptime in seconds
-	Uptime *string `json:"uptime,omitempty"`
-
 	// build version of the service
 	Version *string `json:"version,omitempty"`
 }

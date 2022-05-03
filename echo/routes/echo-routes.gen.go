@@ -85,17 +85,18 @@ func RegisterHandlersWithBaseURL(router EchoRouter, si ServerInterface, baseURL 
 // Base64 encoded, gzipped, json marshaled Swagger object
 var swaggerSpec = []string{
 
-	"H4sIAAAAAAAC/6RUUW/TMBD+K6eDx7RJuyFB3iaEAIGEBDwx7cGzr7U3xzb2paVM/e/ITpqt60CTeDs7",
-	"d999993n3KH0XfCOHCds7zBSCt4lKgeK0cccSO+YHOdQhGCNFGy8q2+Sd/kuSU2dyFGIPlBkM9R3lJJY",
-	"Uw55FwhbTByNW+O+wo64VChKMpqQ8bDFCwfKyHwQcQfW3BL46xuSDCsfQShlyjcLSrAod6wJCs8KzAoc",
-	"kSKF1aHfUIz7fYWRfvYmksL2ciJ2dZq4rx5R+sbCKRHV0AUOAuUZ+sCmo2cIRL9EF+wo6hDPFvmwEbYv",
-	"AIlF5EwOl83izax5PVuef1+ct4tX7XL5A+97TRJmpn8TfkJ7rK8STJCBwK9gq8lBorgxkuBQUuHKx07w",
-	"mDwrXavT/d3PftxhuAeTkaV3Kh0h9rEI8xTghmIyg1zHiNe9sQrGz5l3XvlI+xRo/4yVXriDq1gLhrw8",
-	"YVwC7bdgvVuDmGTRIsE1kYM+DEjGrXwxtGFLD+3xzqngTX5GD2bBxbzJw/lATgSDLZ7Nm3mDFQbBuuyq",
-	"1iQs6985XhOfzv+VuI8uwbJpssUfTA8mQeydy4OXHoO6H7ON3hN/GIGr41e9bJrTJl8+FelS33Ui7kq9",
-	"o2gkDCDwVpO8LSkHvrU1G/o/0iCcgkhC7YA9RJJkNgT5oVLiNAe4mB683RWMwyCwNdaCFhuCyXCDy4x3",
-	"83+I8TmTflqQl5FW2OKL+v6PWE959ej3Y5FGcWQWB7aGNUxpOY9iNgK2l3fYR4staubQ1rX1UljtE7dn",
-	"TdPg/mr/JwAA//9Deno1hwUAAA==",
+	"H4sIAAAAAAAC/6RUX2/DNBD/KqeDx7RJuyFB3iaEAIGExHhi6oNrXxtvjm3sS0uZ8t3R5R/dytAk3s6J",
+	"7+73586vqEMbgyfPGetXTJRj8JmGA6UUkgQ6eCbPEqoYndWKbfDlcw5evmXdUKskiilESmzH/JZyVkeS",
+	"kC+RsMbMyfoj9gW2xEOGoayTjVIPa3zwYKyWg0oXcPaFIOyfSTMcQgJljB3+OTCK1fCNG4IBZwH2AJ7I",
+	"kMFi7jcmY98XmOiPziYyWD8twHa3F/viHaRHVt6oZMYuMAskHLrItqVPCER/qja6SdQxXm3kcFKuGwpk",
+	"VokFHG6rzTer6uvV9v63zX29+arebn8fcX0k85L7Xk2jmEAgQjjAuSEPmdLJaoI5pcBDSK3i6fJq4FPc",
+	"unWilO3I5W2LfWedgem3tBE/pi63hfpP6P3gZ8u5UQyirLI+QxPO4II/glpYNCrDnshDF8dK1h/CbIfS",
+	"gx1eiUP4yEG/8NlyxgK75LDGhjnmuiyPlptuv9ahLfNyqwyRvIp2lSf7M94ihUwsnPMyIt7EYD3nYpmT",
+	"XIDyBtpgyElvtuzoeqy+m3PwSmbcrCtpOKHAGu/W1brCAqPiZnC9bEg5bv6S+Eh8a82vxF3yGbZVJatx",
+	"ZQzYDKnzXjwZeqRhXH+U8fue+IepcPH2NdhW1W2TX34aXM1d26p0GfI9JathLALfNqRfhLY6Ztm8WSrc",
+	"SdrMoXT2RP+PyKByImUuwAESabInAll6ypzXAA/L4+EuQ42ZHJytc9CoE8G40CBjJFthg1//h0A/C+h/",
+	"F+nLRAes8Yvyn9e1XO6V07vxVrhJMC2CwdlyM6H5QDzJpSQDg/XT69VI12XpglauCZnru6qqsN8tJZZ9",
+	"WEr1u/7vAAAA//+vPGd+BAYAAA==",
 }
 
 // GetSwagger returns the content of the embedded swagger specification file
