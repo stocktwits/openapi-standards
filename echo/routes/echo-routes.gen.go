@@ -18,9 +18,12 @@ import (
 
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
-	// Your GET endpoint
+	// Generic Health Check
 	// (GET /healthz)
 	GetHealthz(ctx echo.Context) error
+	// Health check with uptime
+	// (GET /healthz/live)
+	GetHealthzLive(ctx echo.Context) error
 }
 
 // ServerInterfaceWrapper converts echo contexts to parameters.
@@ -34,6 +37,15 @@ func (w *ServerInterfaceWrapper) GetHealthz(ctx echo.Context) error {
 
 	// Invoke the callback with all the unmarshalled arguments
 	err = w.Handler.GetHealthz(ctx)
+	return err
+}
+
+// GetHealthzLive converts echo context to params.
+func (w *ServerInterfaceWrapper) GetHealthzLive(ctx echo.Context) error {
+	var err error
+
+	// Invoke the callback with all the unmarshalled arguments
+	err = w.Handler.GetHealthzLive(ctx)
 	return err
 }
 
@@ -66,16 +78,24 @@ func RegisterHandlersWithBaseURL(router EchoRouter, si ServerInterface, baseURL 
 	}
 
 	router.GET(baseURL+"/healthz", wrapper.GetHealthz)
+	router.GET(baseURL+"/healthz/live", wrapper.GetHealthzLive)
 
 }
 
 // Base64 encoded, gzipped, json marshaled Swagger object
 var swaggerSpec = []string{
 
-	"H4sIAAAAAAAC/yyOMU/EMAxG/0r1zVEbuM376UAMDLAgxBA1hkRK4yhxkaDKf0c5bnoenu13YJWtSOas",
-	"DXR0g5g/BXRAoyYG4UVd9q766Zx9kTg8g2+uLUoG4W626AZSOLsSQTjNdrYwKE7DOIklsEsafsf8xTog",
-	"havTKPnRg3BhfbgpBpVbkdz4unpv7YDnttZY9P/j8xN6N2j7trn6A8Kb7HW6nF8nvhWiXwWuIxP0fmCv",
-	"CYSgWmhZkqwuBWlKJ2st+kf/CwAA//99iZIUBgEAAA==",
+	"H4sIAAAAAAAC/6RUUW/TMBD+K6eDx7RJuyFB3iaEAIGEBDwx7cGzr7U3xzb2paVM/e/ITpqt60CTeDs7",
+	"d999993n3KH0XfCOHCds7zBSCt4lKgeK0cccSO+YHOdQhGCNFGy8q2+Sd/kuSU2dyFGIPlBkM9R3lJJY",
+	"Uw55FwhbTByNW+O+wo64VChKMpqQ8bDFCwfKyHwQcQfW3BL46xuSDCsfQShlyjcLSrAod6wJCs8KzAoc",
+	"kSKF1aHfUIz7fYWRfvYmksL2ciJ2dZq4rx5R+sbCKRHV0AUOAuUZ+sCmo2cIRL9EF+wo6hDPFvmwEbYv",
+	"AIlF5EwOl83izax5PVuef1+ct4tX7XL5A+97TRJmpn8TfkJ7rK8STJCBwK9gq8lBorgxkuBQUuHKx07w",
+	"mDwrXavT/d3PftxhuAeTkaV3Kh0h9rEI8xTghmIyg1zHiNe9sQrGz5l3XvlI+xRo/4yVXriDq1gLhrw8",
+	"YVwC7bdgvVuDmGTRIsE1kYM+DEjGrXwxtGFLD+3xzqngTX5GD2bBxbzJw/lATgSDLZ7Nm3mDFQbBuuyq",
+	"1iQs6985XhOfzv+VuI8uwbJpssUfTA8mQeydy4OXHoO6H7ON3hN/GIGr41e9bJrTJl8+FelS33Ui7kq9",
+	"o2gkDCDwVpO8LSkHvrU1G/o/0iCcgkhC7YA9RJJkNgT5oVLiNAe4mB683RWMwyCwNdaCFhuCyXCDy4x3",
+	"83+I8TmTflqQl5FW2OKL+v6PWE959ej3Y5FGcWQWB7aGNUxpOY9iNgK2l3fYR4staubQ1rX1UljtE7dn",
+	"TdPg/mr/JwAA//9Deno1hwUAAA==",
 }
 
 // GetSwagger returns the content of the embedded swagger specification file
