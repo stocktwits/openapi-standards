@@ -2,13 +2,18 @@ openapi: 3.0.0
 info:
   title: Standard Endpoints
   version: '1.0'
+  contact:
+    name: Stocktwits
+    url: 'https://github.com/stocktwits/openapi-standards'
+  description: 'A set of standard endpoints, responses, and models'
 servers:
   - url: 'http://localhost:3000'
 paths:
   /healthz:
     get:
       summary: Generic Health Check
-      tags: []
+      tags:
+        - standard
       responses:
         '200':
           description: OK
@@ -17,7 +22,8 @@ paths:
   /healthz/live:
     get:
       summary: Health check with uptime
-      tags: []
+      tags:
+        - standard
       responses:
         '200':
           $ref: '#/components/responses/uptime'
@@ -33,10 +39,6 @@ components:
           schema:
             type: object
             properties:
-              uptime:
-                type: string
-                format: duration
-                description: uptime in seconds
               started:
                 type: string
                 format: date-time
@@ -47,7 +49,6 @@ components:
           examples:
             example-1:
               value:
-                uptime: string
                 started: '2019-08-24T14:15:22Z'
     error:
       description: Standard error response
@@ -63,3 +64,5 @@ components:
                 description: 'An dictionary like object for additional data for the error, if needed'
             required:
               - message
+tags:
+  - name: standard
