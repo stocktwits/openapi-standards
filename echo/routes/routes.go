@@ -7,9 +7,9 @@ func CombineOpenAPISpecs(swagger *openapi3.T, supplementSwagger *openapi3.T) *op
 	ret := swagger
 
 	// If the main swagger definition doesn't have a path from supplement lets use it
-	for k, v := range supplementSwagger.Paths {
-		if _, ok := ret.Paths[k]; !ok {
-			swagger.Paths[k] = v
+	for _, k := range supplementSwagger.Paths.Keys() {
+		if ret.Paths.Value(k) == nil {
+			swagger.Paths.Set(k, supplementSwagger.Paths.Value(k))
 		}
 	}
 
