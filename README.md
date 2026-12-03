@@ -1,12 +1,12 @@
 # OpenAPI 3.0 Standards
-OpenAPI 3.0 standards is a Go module dedicated to standardizing our duplicate code related to responses, endpoints, and models.  See https://stocktwits.stoplight.io/docs/openapi-standards/ for endpoints and types
+OpenAPI 3.0 standards is a Go module dedicated to standardizing our duplicate code related to responses, endpoints, and models.  See [`reference/Standard-Endpoints.yaml`](reference/Standard-Endpoints.yaml) for endpoints and types
 
 # Support
 Currently this standard library only supports Echo, but is expandable to other server types.
 
 ## OpenAPI 3.0 Spec
 ### Editing
-If we want to update the paths, models, or responses simply edit the project in Stoplight and push a PR https://stocktwits.stoplight.io/studio/openapi-standards.
+If we want to update the paths, models, or responses, edit [`reference/Standard-Endpoints.yaml`](reference/Standard-Endpoints.yaml) directly in this repo and push a PR.
 
 ### Updating
 From the root of the repo run the following.
